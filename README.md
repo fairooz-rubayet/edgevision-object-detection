@@ -1,6 +1,6 @@
 # EdgeVision
 
-[![CI](https://github.com/jayemabu-spec/edgevision-object-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/jayemabu-spec/edgevision-object-detection/actions/workflows/ci.yml)
+[![CI](https://github.com/fairooz-rubayet/edgevision-object-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/fairooz-rubayet/edgevision-object-detection/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -14,7 +14,7 @@ included.
 ## Quick start
 
 ```bash
-git clone https://github.com/jayemabu-spec/edgevision-object-detection.git
+git clone https://github.com/fairooz-rubayet/edgevision-object-detection.git
 cd edgevision-object-detection
 pip install -e ".[test]"        # core: numpy + Pillow + pytest
 
