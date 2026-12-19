@@ -44,19 +44,19 @@ flowchart LR
     REP --> PERF[TimingRecorder<br/>mean / median / p95 / fps]
 ```
 
-1. **Motion backend** (`motion.py`) — absolute frame difference against a
+1. **Motion backend** (`motion.py`), absolute frame difference against a
    reference frame, thresholding, 4-connected components labelled by flood
    fill, small components filtered by `min_area`. Labels are honestly
    generic (`moving-object`); confidence is a transparent score from fill
    ratio and mean difference intensity, not a learned probability.
-2. **ONNX backend** (`onnx_backend.py`) — letterbox preprocessing to
+2. **ONNX backend** (`onnx_backend.py`), letterbox preprocessing to
    640×640 NCHW, ONNX Runtime CPU inference, then pure-NumPy YOLO decoding:
    both YOLOv8 (84-channel) and YOLOv5 (85-channel with objectness) layouts,
    class-wise non-maximum suppression, COCO labels.
-3. **Pipeline** (`pipeline.py`) — backend dispatch with per-call timing;
+3. **Pipeline** (`pipeline.py`), backend dispatch with per-call timing;
    every report carries backend name, image size, elapsed time/FPS and
    per-detection boxes.
-4. **Live mode** — OpenCV `VideoCapture` feeds a stateful motion detector
+4. **Live mode**, OpenCV `VideoCapture` feeds a stateful motion detector
    (or the ONNX backend) frame by frame; only with the `[vision]` extra.
 
 ### Model setup (ONNX backend)
@@ -89,7 +89,7 @@ runs=5 mean=0.028631s median=0.028105s p95=0.031104s avg_fps=34.9
 ```
 
 The demo scene is synthetic (drawn skyline/road/car): frame 2 moves the car,
-so the detector correctly reports **two** changed regions — where the car
+so the detector correctly reports **two** changed regions, where the car
 was and where it now is. Timings are from the development machine and vary;
 use `benchmark` on your own hardware for representative numbers.
 
@@ -130,7 +130,7 @@ runs a `vision` job installing the OpenCV/ONNX extras on Ubuntu.
   CV tool, not a substitute for learned detection.
 - ONNX decoding expects YOLOv5/v8-style outputs; boxes are decoded in
   letterbox coordinates (exact for square-ish inputs, approximate
-  otherwise — proper letterbox inversion is future work).
+  otherwise, proper letterbox inversion is future work).
 - No object tracking, segmentation, pose, or re-identification.
 - Live mode needs a camera and manual frame-rate control; no display
   window is opened in `live` (headless-friendly by design).
